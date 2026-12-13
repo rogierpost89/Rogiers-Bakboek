@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<meta name="description" content="Pizzadeeg, witte bolletjes, zuurdesembrood, Frans stokbrood en fondantkoekjes. Kies je aantal en alle hoeveelheden en tijden rekenen mee.">
+<meta name="description" content="Pizzadeeg, witte bolletjes, zuurdesembrood, Frans stokbrood, fondantkoekjes en pannenkoeken. Kies je aantal en alle hoeveelheden en tijden rekenen mee.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rogier's Bakboek">
 <meta property="og:title" content="Rogier's Bakboek">
-<meta property="og:description" content="Pizzadeeg, witte bolletjes, zuurdesembrood, Frans stokbrood en fondantkoekjes. Kies je aantal en alle hoeveelheden en tijden rekenen mee.">
+<meta property="og:description" content="Pizzadeeg, witte bolletjes, zuurdesembrood, Frans stokbrood, fondantkoekjes en pannenkoeken. Kies je aantal en alle hoeveelheden en tijden rekenen mee.">
 <meta property="og:url" content="https://rogierpost89.github.io/Rogiers-Bakboek/">
 <meta property="og:image" content="https://rogierpost89.github.io/Rogiers-Bakboek/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   --bg:#fcf9f3; --paper:#fffdf9; --paper-edge:#efe5d3;
   --ink:#2a231c; --muted:#7a6f63;
   --green:#4a7a5a; --green-pale:#d0e4d8;
-  --a-pizza:#b03a30; --a-bol:#b8732c; --a-zd:#7a5230; --a-sb:#9a5a1e; --a-kk:#b8506f;
+  --a-pizza:#b03a30; --a-bol:#b8732c; --a-zd:#7a5230; --a-sb:#9a5a1e; --a-kk:#b8506f; --a-pk:#c9892f;
   --a-pale:#fbecd6;
   --warn-bg:#fbe7dc; --warn-fg:#8a3a1c;
   --hero-ink:#3a2a1c;
@@ -49,6 +49,7 @@ body[data-tab="bolletjes"]{--accent:var(--a-bol)}
 body[data-tab="zuurdesem"]{--accent:var(--a-zd)}
 body[data-tab="stokbrood"]{--accent:var(--a-sb)}
 body[data-tab="koekjes"]{--accent:var(--a-kk)}
+body[data-tab="pannenkoeken"]{--accent:var(--a-pk)}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;background:var(--bg)}
@@ -60,6 +61,7 @@ body[data-tab="koekjes"]{--accent:var(--a-kk)}
 .art[data-tab="zuurdesem"] img{object-position:45% 45%}
 .art[data-tab="stokbrood"] img{object-position:58% 60%}
 .art[data-tab="koekjes"] img{object-position:50% 50%}
+.art[data-tab="pannenkoeken"] img{object-position:50% 50%}
 @keyframes artIn{from{opacity:.001}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.art img{animation:none}}
 .mode{max-width:620px;margin:0 auto;padding-block:.8rem 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -83,7 +85,7 @@ body[data-tab="koekjes"]{--accent:var(--a-kk)}
 .hero p{margin:.35rem 0 0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* Tabs */
-.tabs{max-width:620px;margin:-1px auto 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-block:1rem 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs{max-width:620px;margin:-1px auto 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-block:1rem 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .tabs a{text-decoration:none;text-align:center;padding:.65rem .15rem;letter-spacing:-.01em;border-radius:6px;border:1px solid var(--paper-edge);color:var(--muted);background:var(--paper);font-size:.92rem;line-height:1.2}
 .tabs a small{display:block;font-size:.72rem;opacity:.85}
 .tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:500}
@@ -148,7 +150,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
 .lang button[aria-pressed="true"]{color:var(--bg)}
 .lang button:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:999px}
 @media (prefers-reduced-motion:reduce){.lang::before{transition:none}}
-@media (max-width:420px){.tabs{gap:4px}.tabs a{font-size:.74rem;padding:.6rem .05rem;letter-spacing:-.02em}.tabs a small{font-size:.62rem}}
+@media (max-width:560px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
 <style>html,body{margin:0}html{background:#fffaf0}img{max-width:100%}[hidden]{display:none!important}
@@ -175,6 +177,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
   <a href="#zuurdesem" data-tab="zuurdesem">Zuurdesem<small>brood</small></a>
   <a href="#stokbrood" data-tab="stokbrood">Stokbrood<small>baguette</small></a>
   <a href="#koekjes" data-tab="koekjes">Koekjes<small>fondant</small></a>
+  <a href="#pannenkoeken" data-tab="pannenkoeken">Pannenkoeken<small>crêpe &amp; American</small></a>
 </nav>
 
 <div class="mode">
@@ -241,12 +244,96 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
     bolletjes:{count:10,size:125,liq:'room',eat:'18:00'},
     zuurdesem:{count:1,method:'koel',eat:'12:00'},
     stokbrood:{count:3,method:'gist',eat:'18:00'},
-    koekjes:{count:20,kleur:'roze',tekst:'ja',eat:'16:00'}};
-  try{var s=JSON.parse(localStorage.getItem('bakboek')||'null');if(s){if(s.mode==='bge'||s.mode==='oven')state.mode=s.mode;if(s.lang==='en'||s.lang==='nl')state.lang=s.lang;['pizza','bolletjes','zuurdesem','stokbrood','koekjes'].forEach(function(k){if(s[k])Object.assign(state[k],s[k])});}}catch(e){}
+    koekjes:{count:20,kleur:'roze',tekst:'ja',eat:'16:00'},
+    pannenkoeken:{count:8,soort:'bananacrepe',eat:'09:00'}};
+  try{var s=JSON.parse(localStorage.getItem('bakboek')||'null');if(s){if(s.mode==='bge'||s.mode==='oven')state.mode=s.mode;if(s.lang==='en'||s.lang==='nl')state.lang=s.lang;['pizza','bolletjes','zuurdesem','stokbrood','koekjes','pannenkoeken'].forEach(function(k){if(s[k])Object.assign(state[k],s[k])});}}catch(e){}
   function save(){try{localStorage.setItem('bakboek',JSON.stringify(state))}catch(e){}}
 
   /* ---------- Recepten ---------- */
   var R={};
+
+  /* ---------- Pannenkoeken: één recept voor NL en EN, drie soorten ---------- */
+  function pkRecipe(lang){
+    var nl=lang==='nl', LOC=nl?'nl-NL':'en-GB';
+    var X=function(a,b){return nl?a:b};
+    return {
+      noMode:true,
+      title:X('Pannen<em>koeken</em>','Pan<em>cakes</em>'),
+      sub:X('Crêpe · banana crêpe · American pancake','Crêpe · banana crêpe · American pancake'),
+      cTitle:X('Aantal stuks','Number of pancakes'), min:1, max:40,
+      unit:function(st){
+        if(st.soort==='american')return nl?(st.count===1?'pancake':'pancakes')+' van Ø ±10 cm, dik':(st.count===1?'pancake':'pancakes')+' of Ø ±10 cm, thick';
+        return nl?(st.count===1?'crêpe':'crêpes')+' van Ø ±22 cm, dun':(st.count===1?'crêpe':'crêpes')+' of Ø ±22 cm, thin';},
+      toggles:[{key:'soort',opts:[['crepe',X('Crêpe','Crêpe'),X('dun · klassiek','thin · classic')],['bananacrepe',X('Banana crêpe','Banana crêpe'),X('dun · banaan','thin · banana')],['american',X('American','American'),X('dik · banaan','thick · banana')]]}],
+      planQ:X('Wanneer wil je eten?','When do you want to eat?'),
+      calc:function(st){
+        var n=st.count, f=n/8, s=st.soort, am=s==='american', ban=s!=='crepe';
+        var q=function(x){return Math.max(1,Math.round(x*f))};
+        var flour=q(am?200:150), milk=q(am?170:(ban?300:350)), egg=q(am?50:100), bg=ban?q(100):0, but=q(am?30:20),
+            pan=Math.max(5,q(10)), salt=Math.max(0.5,hlf(2*f)), bp=am?q(10):0, sug=am?q(15):0;
+        var total=flour+milk+egg+bg+but+salt+bp+sug, per=Math.max(5,r5(total/n));
+        var rows=[[X('Bloem','Plain flour'),flour+' g',''],[X('Volle melk','Whole milk'),milk+' g',''],
+          [X('Ei','Egg'),egg+' g',X('klop los en weeg af (1 ei ≈ 50 g)','beat and weigh (1 egg ≈ 50 g)')]];
+        if(ban)rows.push([X('Banaan','Banana'),bg+' g',am?X('rijp, geprakt','ripe, mashed'):X('rijp, glad geblend met de melk','ripe, blended smooth with the milk')]);
+        rows.push([X('Boter, gesmolten','Butter, melted'),but+' g',X('iets afgekoeld','slightly cooled')]);
+        if(am){rows.push([X('Bakpoeder','Baking powder'),bp+' g','']);rows.push([X('Suiker','Sugar'),sug+' g','']);}
+        rows.push([X('Zout','Salt'),salt+' g','']);
+        rows.push([X('Boter om te bakken','Butter for the pan'),pan+' g',X('verdeeld over het bakken','spread over the baking')]);
+        var steps, blocks, bake;
+        if(am){
+          var rounds=Math.ceil(n/3); bake=rounds*5+3;
+          steps=[
+            [X('Droog en nat mengen','Mix dry and wet'),'5 min',
+              X('Meng <b>'+flour+' g bloem</b>, <b>'+bp+' g bakpoeder</b>, <b>'+sug+' g suiker</b> en <b>'+salt+' g zout</b>. Prak <b>'+bg+' g banaan</b> en roer er <b>'+milk+' g melk</b>, <b>'+egg+' g ei</b> en <b>'+but+' g gesmolten boter</b> door. Giet het natte bij het droge en roer kort, tot het net gemengd is.',
+                'Mix <b>'+flour+' g flour</b>, <b>'+bp+' g baking powder</b>, <b>'+sug+' g sugar</b> and <b>'+salt+' g salt</b>. Mash <b>'+bg+' g banana</b> and stir in <b>'+milk+' g milk</b>, <b>'+egg+' g egg</b> and <b>'+but+' g melted butter</b>. Pour the wet into the dry and stir briefly, just until combined.'),
+              X('Klontjes zijn goed. Te lang roeren maakt de pancakes taai.','Lumps are fine. Stirring too long makes the pancakes tough.')],
+            [X('Rusten','Rest'),'10 min',X('Laat het beslag 10 minuten staan. Het bakpoeder gaat werken en het beslag wordt dikker.','Let the batter stand for 10 minutes. The baking powder starts working and the batter thickens.')],
+            [X('Bakken','Cook'),X('± 5 min per ronde','± 5 min per batch'),
+              X('Verwarm een dikke pan op laag tot middelhoog vuur en wrijf hem in met een beetje boter. Schep ± <b>'+per+' g beslag</b> per pancake in de pan, of vul een pancakering voor ⅔. Keer zodra er bellen aan de bovenkant staan en de randen mat zijn (2–3 min). Bak de andere kant 1–2 min.',
+                'Heat a heavy pan over low to medium heat and rub it with a little butter. Spoon ± <b>'+per+' g batter</b> per pancake into the pan, or fill a pancake ring two-thirds. Flip once bubbles appear on top and the edges look matte (2–3 min). Cook the other side for 1–2 min.'),
+              X('Druk de pancake na het keren niet plat, anders verlies je de lucht.','Don\'t press the pancake flat after flipping, or you lose the air.')]];
+          blocks=[[X('Beslag maken','Make the batter'),5],[X('Beslag rusten','Rest the batter'),10],[X('Bakken','Cook'),bake]];
+        }else{
+          bake=Math.round(n*1.5)+3;
+          steps=[
+            [X('Beslag maken','Make the batter'),'10 min',
+              ban?X('Blend <b>'+bg+' g banaan</b> met <b>'+milk+' g melk</b> tot een gladde drank en klop <b>'+egg+' g ei</b> erdoor. Zeef <b>'+flour+' g bloem</b> en <b>'+salt+' g zout</b> in een kom, schenk de helft van de vloeistof erbij en klop glad. Voeg de rest toe en daarna <b>'+but+' g gesmolten boter</b>.',
+                  'Blend <b>'+bg+' g banana</b> with <b>'+milk+' g milk</b> until smooth and whisk in <b>'+egg+' g egg</b>. Sift <b>'+flour+' g flour</b> and <b>'+salt+' g salt</b> into a bowl, add half of the liquid and whisk smooth. Add the rest, then <b>'+but+' g melted butter</b>.')
+                 :X('Klop <b>'+egg+' g ei</b> en <b>'+milk+' g melk</b> los. Zeef <b>'+flour+' g bloem</b> en <b>'+salt+' g zout</b> in een kom, schenk de helft van de vloeistof erbij en klop glad. Voeg de rest toe en daarna <b>'+but+' g gesmolten boter</b>.',
+                  'Beat <b>'+egg+' g egg</b> and <b>'+milk+' g milk</b>. Sift <b>'+flour+' g flour</b> and <b>'+salt+' g salt</b> into a bowl, add half of the liquid and whisk smooth. Add the rest, then <b>'+but+' g melted butter</b>.'),
+              X('Het beslag moet lopen als slagroom, niet als yoghurt. Te dik? Voeg 10–20 g melk toe.','The batter should pour like single cream, not like yoghurt. Too thick? Add 10–20 g milk.')],
+            [X('Rusten','Rest'),'30 min',X('Dek af en laat het beslag 30 minuten staan op kamertemperatuur. Dan ontspant het gluten en wordt de crêpe soepel.','Cover and let the batter stand for 30 minutes at room temperature. The gluten relaxes and the crêpe turns out supple.')],
+            [X('Bakken','Cook'),X('± 1,5 min per crêpe','± 1.5 min per crêpe'),
+              X('Verhit een pan van Ø 22–24 cm op middelhoog vuur en wrijf hem in met een beetje boter. Schenk ± <b>'+per+' g beslag</b> in de pan en draai direct rond, zodat het een dunne laag wordt. Bak ± 1 min tot de randjes loslaten, keer en bak nog 30 seconden.',
+                'Heat a Ø 22–24 cm pan over medium heat and rub it with a little butter. Pour in ± <b>'+per+' g batter</b> and swirl at once into a thin layer. Cook ± 1 min until the edges lift, flip and cook another 30 seconds.'),
+              ban?X('Banaan karamelliseert snel. Houd het vuur op middelhoog, niet hoger.','Banana caramelises fast. Keep the heat at medium, no higher.')
+                 :X('De eerste crêpe is een proefcrêpe: pan te heet of te koud? Pas het vuur aan.','The first crêpe is a test: pan too hot or too cold? Adjust the heat.')]];
+          blocks=[[X('Beslag maken','Make the batter'),10],[X('Beslag rusten','Rest the batter'),30],[X('Bakken','Cook'),bake]];
+        }
+        return {rows:rows,total:X('Beslag','Batter')+' <b>± '+total.toLocaleString(LOC)+' g</b></span><span>'+X('Per stuk','Per pancake')+' <b>± '+per+' g</b>',flour:flour,steps:steps,blocks:blocks,
+          marks:[[X('Pan opwarmen','Heat the pan'),-(bake+5)]]};
+      },
+      oven:function(st){
+        var am=st.soort==='american';
+        var h='<div class="label">'+X('Bakken','Cooking')+'</div><h2>'+X('In de pan','In the pan')+'</h2>';
+        if(am)return h+'<div class="oven"><div><strong>'+X('laag–midden','low–medium')+'</strong><span>'+X('vuur','heat')+'</span></div><div><strong>2–3</strong><span>'+X('min eerste kant','min first side')+'</span></div><div><strong>Ø 8–10</strong><span>'+X('cm ring','cm ring')+'</span></div></div>'+
+          '<div class="tip a">'+X('Een <b>dikke pan</b> (gietijzer) met een <b>pancakering</b> geeft dikke, kleine pancakes: het beslag kan alleen omhoog. Zonder ring: schep het beslag in het midden en raak het niet aan.','A <b>heavy pan</b> (cast iron) with a <b>pancake ring</b> gives thick, small pancakes: the batter can only go up. Without a ring: spoon the batter into the centre and leave it alone.')+'</div>'+
+          '<div class="tip">'+X('Een steelpannetje van Ø 12–14 cm werkt ook. Gebruik een dikke bodem en een smalle spatel om te keren.','A small saucepan of Ø 12–14 cm works too. Use one with a thick base and a narrow spatula for flipping.')+'</div>';
+        return h+'<div class="oven"><div><strong>'+X('middelhoog','medium')+'</strong><span>'+X('vuur','heat')+'</span></div><div><strong>1–1,5</strong><span>'+X('min per kant','min per side')+'</span></div><div><strong>Ø 22–24</strong><span>'+X('cm pan','cm pan')+'</span></div></div>'+
+          '<div class="tip a">'+X('Gebruik een <b>lichte koekenpan of crêpepan</b> met een lage rand. Die draait makkelijk rond, zodat het beslag dun uitloopt.','Use a <b>light frying pan or crêpe pan</b> with a low rim. It swirls easily, so the batter spreads thin.')+'</div>';},
+      extra:function(st){
+        var am=st.soort==='american';
+        if(am)return '<div class="label">'+X('Tips &amp; trucs','Tips &amp; tricks')+'</div><h2>'+X('Dik en luchtig','Thick and fluffy')+'</h2>'+
+          '<ol class="plain"><li><b>'+X('Te plat?','Too flat?')+'</b> '+X('Het beslag is te dun of te lang geroerd. Voeg 20 g bloem toe.','The batter is too thin or over-mixed. Add 20 g flour.')+'</li>'+
+          '<li><b>'+X('Buiten donker, binnen rauw?','Dark outside, raw inside?')+'</b> '+X('Het vuur staat te hoog. Zet het lager.','The heat is too high. Turn it down.')+'</li>'+
+          '<li><b>'+X('Warm houden:','Keeping warm:')+'</b> '+X('leg ze op een rooster in de oven op 80°C, niet op elkaar gestapeld.','put them on a rack in the oven at 80°C, not stacked.')+'</li></ol>';
+        return '<div class="label">'+X('Tips &amp; trucs','Tips &amp; tricks')+'</div><h2>'+X('Dun en soepel','Thin and supple')+'</h2>'+
+          '<ol class="plain"><li><b>'+X('Scheurt de crêpe?','Crêpe tearing?')+'</b> '+X('De pan is te koud of het beslag te dik. Voeg wat melk toe.','The pan is too cold or the batter too thick. Add a little milk.')+'</li>'+
+          '<li><b>'+X('Bruine vlekken?','Dark spots?')+'</b> '+X('De pan is te heet. Zet het vuur lager.','The pan is too hot. Turn the heat down.')+'</li>'+
+          '<li><b>'+X('Bewaren:','Storing:')+'</b> '+X('afgedekt 3 dagen in de koelkast of 1 maand in de vriezer, met bakpapier ertussen.','covered for 3 days in the fridge or 1 month in the freezer, with baking paper in between.')+'</li></ol>';}
+    };
+  }
+
 
   function defNL(R){
   var LOC='nl-NL';
@@ -470,6 +557,8 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       '<li><b>Fondant past niet precies?</b> Steek fondant en koekje met dezelfde uitsteker uit. Zo passen ze precies op elkaar.</li></ol>'+
       '<div class="tip">Maak de koekjes gerust een dag van tevoren. Gebakken koekjes zonder fondant blijven luchtdicht bewaard een week goed.</div>';}
   };
+
+  R.pannenkoeken=pkRecipe('nl');
   }
 
   function defEN(R){
@@ -690,6 +779,8 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       '<li><b>Fondant doesn\'t fit exactly?</b> Cut fondant and cookie with the same cutter. That way they match exactly.</li></ol>'+
       '<div class="tip">Feel free to bake the cookies a day ahead. Baked cookies without fondant keep well for a week in an airtight tin.</div>';}
   };
+
+  R.pannenkoeken=pkRecipe('en');
   }
 
   function setLang(l){R={};(l==='en'?defEN:defNL)(R);}
@@ -697,21 +788,21 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
 
   /* ---------- Hero art ---------- */
   var T={
-    nl:{loc:'nl-NL',nav:'Recepten',tabs:{pizza:['Pizza','deegbollen'],bolletjes:['Bolletjes','wit & zacht'],zuurdesem:['Zuurdesem','brood'],stokbrood:['Stokbrood','baguette'],koekjes:['Koekjes','fondant']},
+    nl:{loc:'nl-NL',nav:'Recepten',tabs:{pizza:['Pizza','deegbollen'],bolletjes:['Bolletjes','wit & zacht'],zuurdesem:['Zuurdesem','brood'],stokbrood:['Stokbrood','baguette'],koekjes:['Koekjes','fondant'],pannenkoeken:['Pannenkoeken','crêpe & American']},
       where:'Waar bak je?',oven:['Oven','bakplaat of steen'],bge:['Kamado','Big Green Egg'],how:'Hoeveel maak je?',less:'Eén minder',more:'Eén meer',
       shop:'Boodschappen',ing:'Ingrediënten',back:'Terugrekenen',eatAria:'Tijd dat het klaar moet zijn',method:'Werkwijze',make:'Zo maak je het',langLabel:'Taal',
       warn:function(g){return 'Let op: '+g+' g bloem past niet in één KitchenAid-kom. Maak het deeg in twee porties.'},
       eat:'Smakelijk eten',slice:'Aansnijden',day0:'Op de dag zelf',day1:'De dag ervoor',dayN:function(n){return n+' dagen ervoor'},
       start:function(when,t,h,m){return 'Begin '+when+'om '+t+' (±'+h+' u'+(m?' '+m+' min':'')+')'},
-      alt:{pizza:'Napolitaanse pizza margherita op een terras aan de Amalfikust',bolletjes:'Mandje met witte bolletjes in een bakkerij',zuurdesem:'Zuurdesembrood met een snee op een houten plank',stokbrood:'Franse stokbroden op een houten tafel bij het raam',koekjes:'Geschulpte fondantkoekjes in roze, ivoor, blauw en marmer'},
+      alt:{pizza:'Napolitaanse pizza margherita op een terras aan de Amalfikust',bolletjes:'Mandje met witte bolletjes in een bakkerij',zuurdesem:'Zuurdesembrood met een snee op een houten plank',stokbrood:'Franse stokbroden op een houten tafel bij het raam',koekjes:'Geschulpte fondantkoekjes in roze, ivoor, blauw en marmer',pannenkoeken:'Gouden pannenkoeken met bananenschijfjes'},
       ready:'Klaar om in te pakken'},
-    en:{loc:'en-GB',nav:'Recipes',tabs:{pizza:['Pizza','dough balls'],bolletjes:['Rolls','white & soft'],zuurdesem:['Sourdough','loaf'],stokbrood:['Baguette','French'],koekjes:['Cookies','fondant']},
+    en:{loc:'en-GB',nav:'Recipes',tabs:{pizza:['Pizza','dough balls'],bolletjes:['Rolls','white & soft'],zuurdesem:['Sourdough','loaf'],stokbrood:['Baguette','French'],koekjes:['Cookies','fondant'],pannenkoeken:['Pancakes','crêpe & American']},
       where:'Where are you baking?',oven:['Oven','tray or stone'],bge:['Kamado','Big Green Egg'],how:'How many?',less:'One fewer',more:'One more',
       shop:'Shopping list',ing:'Ingredients',back:'Plan backwards',eatAria:'Time it needs to be ready',method:'Method',make:'How to make it',langLabel:'Language',
       warn:function(g){return 'Note: '+g+' g of flour won\'t fit in one KitchenAid bowl. Make the dough in two batches.'},
       eat:'Enjoy your meal',slice:'Slice the bread',day0:'On the day',day1:'The day before',dayN:function(n){return n+' days before'},
       start:function(when,t,h,m){return 'Start '+when+'at '+t+' (±'+h+' h'+(m?' '+m+' min':'')+')'},
-      alt:{pizza:'Neapolitan margherita pizza on a terrace on the Amalfi Coast',bolletjes:'Basket of white bread rolls in a bakery',zuurdesem:'Sourdough loaf with a slice on a wooden board',stokbrood:'French baguettes on a wooden table by the window',koekjes:'Scalloped fondant cookies in pink, ivory, blue and marble'},
+      alt:{pizza:'Neapolitan margherita pizza on a terrace on the Amalfi Coast',bolletjes:'Basket of white bread rolls in a bakery',zuurdesem:'Sourdough loaf with a slice on a wooden board',stokbrood:'French baguettes on a wooden table by the window',koekjes:'Scalloped fondant cookies in pink, ivory, blue and marble',pannenkoeken:'Golden pancakes topped with banana slices'},
       ready:'Ready to pack'}
   };
   var L=function(){return T[state.lang]};
@@ -732,7 +823,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
     var el=$('art'); if(el.dataset.tab===tab)return; el.dataset.tab=tab;
     el.innerHTML='<img src="img/'+tab+'.webp" alt="'+L().alt[tab]+'" width="1400" height="782" decoding="async">';
   }
-  ['pizza','bolletjes','zuurdesem','stokbrood','koekjes'].forEach(function(t){var i=new Image();i.src='img/'+t+'.webp'});
+  ['pizza','bolletjes','zuurdesem','stokbrood','koekjes','pannenkoeken'].forEach(function(t){var i=new Image();i.src='img/'+t+'.webp'});
 
   /* ---------- Render ---------- */
   function render(){
@@ -752,7 +843,8 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
     $('total').innerHTML='<span>'+out.total+'</span>';
     $('steps').innerHTML=out.steps.map(function(s,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div><h3>'+s[0]+(s[1]?'<span>'+s[1]+'</span>':'')+'</h3><p>'+s[2]+'</p>'+(s[3]?'<div class="tip">'+s[3]+'</div>':'')+'</div></div>'}).join('');
     $('ovenCard').innerHTML=rc.oven(st);
-    var ex=$('extraCard'); if(rc.extra){ex.hidden=false;ex.innerHTML=rc.extra()}else{ex.hidden=true;ex.innerHTML=''}
+    document.querySelector('.mode').hidden=!!rc.noMode;
+    var ex=$('extraCard'); if(rc.extra){ex.hidden=false;ex.innerHTML=rc.extra(st)}else{ex.hidden=true;ex.innerHTML=''}
     $('planQ').textContent=rc.planQ; $('eat').value=st.eat;
     plan(out); save();
   }
