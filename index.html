@@ -259,7 +259,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
     return {
       noMode:true,
       title:X('Pannen<em>koeken</em>','Pan<em>cakes</em>'),
-      sub:X('Crêpe · banana crêpe · American pancake','Crêpe · banana crêpe · American pancake'),
+      sub:X('Crêpe · banana crêpe · American','Crêpe · banana crêpe · American'),
       cTitle:X('Aantal stuks','Number of pancakes'), min:1, max:40,
       unit:function(st){
         if(st.soort==='american')return nl?(st.count===1?'pancake':'pancakes')+' van Ø ±10 cm, dik':(st.count===1?'pancake':'pancakes')+' of Ø ±10 cm, thick';
@@ -316,10 +316,10 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       oven:function(st){
         var am=st.soort==='american';
         var h='<div class="label">'+X('Bakken','Cooking')+'</div><h2>'+X('In de pan','In the pan')+'</h2>';
-        if(am)return h+'<div class="oven"><div><strong>'+X('laag–midden','low–medium')+'</strong><span>'+X('vuur','heat')+'</span></div><div><strong>2–3</strong><span>'+X('min eerste kant','min first side')+'</span></div><div><strong>Ø 8–10</strong><span>'+X('cm ring','cm ring')+'</span></div></div>'+
+        if(am)return h+'<div class="oven"><div><strong>'+X('laag','low')+'</strong><span>'+X('tot middelvuur','to medium heat')+'</span></div><div><strong>2–3</strong><span>'+X('min eerste kant','min first side')+'</span></div><div><strong>8–10</strong><span>'+X('cm ring','cm ring')+'</span></div></div>'+
           '<div class="tip a">'+X('Een <b>dikke pan</b> (gietijzer) met een <b>pancakering</b> geeft dikke, kleine pancakes: het beslag kan alleen omhoog. Zonder ring: schep het beslag in het midden en raak het niet aan.','A <b>heavy pan</b> (cast iron) with a <b>pancake ring</b> gives thick, small pancakes: the batter can only go up. Without a ring: spoon the batter into the centre and leave it alone.')+'</div>'+
           '<div class="tip">'+X('Een steelpannetje van Ø 12–14 cm werkt ook. Gebruik een dikke bodem en een smalle spatel om te keren.','A small saucepan of Ø 12–14 cm works too. Use one with a thick base and a narrow spatula for flipping.')+'</div>';
-        return h+'<div class="oven"><div><strong>'+X('middelhoog','medium')+'</strong><span>'+X('vuur','heat')+'</span></div><div><strong>1–1,5</strong><span>'+X('min per kant','min per side')+'</span></div><div><strong>Ø 22–24</strong><span>'+X('cm pan','cm pan')+'</span></div></div>'+
+        return h+'<div class="oven"><div><strong>'+X('middel','medium')+'</strong><span>'+X('vuur','heat')+'</span></div><div><strong>1–1,5</strong><span>'+X('min per kant','min per side')+'</span></div><div><strong>22–24</strong><span>'+X('cm pan','cm pan')+'</span></div></div>'+
           '<div class="tip a">'+X('Gebruik een <b>lichte koekenpan of crêpepan</b> met een lage rand. Die draait makkelijk rond, zodat het beslag dun uitloopt.','Use a <b>light frying pan or crêpe pan</b> with a low rim. It swirls easily, so the batter spreads thin.')+'</div>';},
       extra:function(st){
         var am=st.soort==='american';
