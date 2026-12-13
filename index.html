@@ -882,5 +882,25 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
 })();
 </script>
 
+<script>
+/* Versie-check: haalt bij openen en bij terugkeren in de app de nieuwste index.html op; is die veranderd, dan laadt de app zichzelf opnieuw. */
+(function(){
+  if(!/^https?:$/.test(location.protocol))return;
+  var KEY='bakboek-versie', busy=false;
+  function hash(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)}
+  function check(){
+    if(busy)return; busy=true;
+    fetch(location.pathname,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
+      busy=false; if(!t)return;
+      var v=hash(t), old=null; try{old=localStorage.getItem(KEY)}catch(e){}
+      try{localStorage.setItem(KEY,v)}catch(e){}
+      if(old&&old!==v)location.replace(location.pathname+'?v='+v+location.hash);
+    }).catch(function(){busy=false});
+  }
+  check();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+})();
+</script>
+
 </body>
 </html>
