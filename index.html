@@ -238,6 +238,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
   var frac=function(x){var w=Math.floor(x),f=x-w;return (w?w:'')+(f?'½':'')||'½'};
   var zak=function(g){if(g<6.5)return 'minder dan 1 zakje';var z=hlf(g/7);return z<=1?'± 1 zakje':'± '+frac(z)+' zakjes (7 g)'};
   var FLOUR_MAX=1350;
+  var IMG_V='2'; /* ophogen als een foto wordt vervangen, zodat de app de nieuwe toont */
 
   var state={tab:'pizza',mode:'oven',lang:'nl',
     pizza:{count:3,method:'snel',eat:'18:30'},
@@ -821,9 +822,9 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
   }
   function art(tab){
     var el=$('art'); if(el.dataset.tab===tab)return; el.dataset.tab=tab;
-    el.innerHTML='<img src="img/'+tab+'.webp" alt="'+L().alt[tab]+'" width="1400" height="782" decoding="async">';
+    el.innerHTML='<img src="img/'+tab+'.webp?v='+IMG_V+'" alt="'+L().alt[tab]+'" width="1400" height="782" decoding="async">';
   }
-  ['pizza','bolletjes','zuurdesem','stokbrood','koekjes','pannenkoeken'].forEach(function(t){var i=new Image();i.src='img/'+t+'.webp'});
+  ['pizza','bolletjes','zuurdesem','stokbrood','koekjes','pannenkoeken'].forEach(function(t){var i=new Image();i.src='img/'+t+'.webp?v='+IMG_V});
 
   /* ---------- Render ---------- */
   function render(){
