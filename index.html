@@ -133,9 +133,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-
 .step h3{margin:0;font-family:var(--display);font-size:1.3rem;font-weight:600;line-height:1.2}
 .step h3 span{font-family:var(--body);font-size:.78rem;font-weight:400;color:var(--muted);margin-left:.4rem}
 .step p{margin:.3rem 0 0;max-width:62ch}
-.uses{display:flex;flex-wrap:wrap;gap:6px;margin:.5rem 0 .15rem}
-.uses span{display:inline-flex;align-items:baseline;gap:.3em;background:var(--a-pale);border:1px solid var(--paper-edge);border-radius:999px;padding:.2rem .65rem;font-size:.84rem;line-height:1.35;color:var(--ink)}
-.uses b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
 .step b,.card p b{font-weight:500}
 .tip{margin-top:.6rem;background:var(--green-pale);border-radius:5px;padding:.55rem .75rem;font-size:.86rem}
 .tip.a{background:var(--a-pale)}
@@ -314,10 +311,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
                  :X('De eerste crêpe is een proefcrêpe: pan te heet of te koud? Pas het vuur aan.','The first crêpe is a test: pan too hot or too cold? Adjust the heat.')]];
           blocks=[[X('Beslag maken','Make the batter'),10],[X('Beslag rusten','Rest the batter'),30],[X('Bakken','Cook'),bake]];
         }
-        var uses={}; var batter=[X('Bloem','Plain flour'),X('Volle melk','Whole milk'),X('Ei','Egg'),X('Banaan','Banana'),X('Boter, gesmolten','Butter, melted'),X('Bakpoeder','Baking powder'),X('Suiker','Sugar'),X('Zout','Salt')];
-        uses[am?X('Droog en nat mengen','Mix dry and wet'):X('Beslag maken','Make the batter')]=batter;
-        uses[X('Bakken','Cook')]=[X('Boter om te bakken','Butter for the pan'),{a:per+' g',t:am?X('beslag per pancake','batter per pancake'):X('beslag per crêpe','batter per crêpe')}];
-        return {rows:rows,uses:uses,total:X('Beslag','Batter')+' <b>± '+total.toLocaleString(LOC)+' g</b></span><span>'+X('Per stuk','Per pancake')+' <b>± '+per+' g</b>',flour:flour,steps:steps,blocks:blocks,
+        return {rows:rows,total:X('Beslag','Batter')+' <b>± '+total.toLocaleString(LOC)+' g</b></span><span>'+X('Per stuk','Per pancake')+' <b>± '+per+' g</b>',flour:flour,steps:steps,blocks:blocks,
           marks:[[X('Pan opwarmen','Heat the pan'),-(bake+5)]]};
       },
       oven:function(st){
@@ -375,8 +369,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       steps.push(['Uitrekken & bakken','','Bestrooi het aanrecht met <b>semolabloem</b> en druk de bol vanuit het midden naar buiten uit. Laat de rand dik voor een luchtige korst. Beleg en bak direct.','Semola plakt minder dan gewone bloem, zo glijdt de pizza makkelijk van de schep.']);
       var bake=st.count*(K()?5:10);
       var blocks=snel?[['Deeg maken',10],['Eerste rijs',60],['Bollen maken',10],['Bollen laten rusten',40],['Pizza\'s bakken',bake]]:[['Deeg maken',10],['Lange rijs',480],['Bollen maken + narijzen',60],['Pizza\'s bakken',bake]];
-      var uses={'Mengen':['Water','Droge gist','Pizzabloem','Zout','Olijfolie'],'Bollen maken':[{a:st.count+'×',t:'bol van ±270 g'}],'Uitrekken & bakken':['Semolabloem']};
-      return {rows:rows,uses:uses,total:'Totaal deeg <b>± '+Math.round(st.count*270)+' g</b>',flour:flour,steps:steps,blocks:blocks,
+      return {rows:rows,total:'Totaal deeg <b>± '+Math.round(st.count*270)+' g</b>',flour:flour,steps:steps,blocks:blocks,
         marks:[K()?['Kamado aansteken + steen opwarmen',-(bake+60)]:['Oven + pizzasteen voorverwarmen',-(bake+45)]],
         foot:'Jouw eigen pizzadeegrecept · basis 3 bollen van 270 g'};
     },
@@ -412,8 +405,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
         ['Vormen','15 min','Sla de lucht eruit en verdeel het deeg in <b>'+st.count+' stukjes van ±'+st.size+' g</b>. Leg je hand als een kommetje over een stukje en draai het over het aanrecht rond, zo zet je het deeg op spanning. Leg ze op '+(trays>1?trays+' bakplaten':'een bakplaat')+' met bakpapier.','Weeg de stukjes af, dan worden ze allemaal even groot en even snel gaar.'],
         ['Tweede rijs','± 45 min','Dek weer af en laat ze verdubbelen. Handig: in de oven met alleen het lampje aan.'],
         ['Insmeren & bakken',K()?'15–18 min':'12–15 min','Klop <b>'+yolk+' eidooier'+(yolk>1?'s':'')+'</b> los met <b>'+yolk+' el Griekse yoghurt</b> en smeer de bolletjes in. Strooi er eventueel sesam of maanzaad over. '+(K()?'Schuif ze op bakpapier op de pizzasteen in de kamado en bak 15–18 minuten op <b>190°C</b>.':'Bak 12–15 minuten op <b>180°C</b>.')]];
-      var uses={'Voordeeg':['Melk','Slagroom','Bloem','Roomboter','Suiker','Droge gist'],'Kneden':['Ei','Zout','Bloem#2'],'Vormen':[{a:st.count+'×',t:'±'+st.size+' g'}],'Insmeren & bakken':['Eidooier','Griekse yoghurt','Sesam / maanzaad']};
-      return {rows:rows,uses:uses,total:'Totaal deeg <b>± '+(st.count*st.size).toLocaleString(LOC)+' g</b></span><span>Bakplaten <b>'+trays+' × (±'+per+' per plaat)</b>',flour:f1+f2,steps:steps,
+      return {rows:rows,total:'Totaal deeg <b>± '+(st.count*st.size).toLocaleString(LOC)+' g</b></span><span>Bakplaten <b>'+trays+' × (±'+per+' per plaat)</b>',flour:f1+f2,steps:steps,
         blocks:[['Voordeeg maken',35],['Kneden',15],['Eerste rijs',90],['Vormen',15],[K()?'Tweede rijs':'Tweede rijs + oven voorverwarmen',45],['Bakken'+(trays>1?' ('+trays+' rondes)':''),(K()?18:15)*trays+5]],marks:K()?[['Kamado aansteken + steen opwarmen',-((18*trays+5)+60)]]:[],
         foot:'Naar het recept uit de WhatsApp-groep · basis 10 bolletjes van 125 g'};
     },
@@ -444,8 +436,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
         ['Bakken','40–45 min',(K()?'Stook de kamado op tot <b>230°C</b> met de <b>gietijzeren pan en deksel</b> op de pizzasteen.':'Verwarm de oven met de <b>gietijzeren pan en deksel</b> erin voor op <b>240°C</b>.')+' Keer het deeg op bakpapier, gladde kant boven, en maak met een scherp mesje één snede over het midden. Til het met het bakpapier in de hete pan. Bak <b>25 minuten met deksel</b> en daarna <b>15–20 minuten zonder</b>, tot het brood goudbruin is.','Laat het brood helemaal afkoelen voordat je het aansnijdt. Binnenin bakt het nog na.']];
       var bake=45*n;
       var blocks=[['Mengen + rust',35],['Vouwen',10]].concat(koel?[['Rijzen op het aanrecht',120],['Koude rijs (koelkast)',720]]:[['Rijzen',180]],[['Vormen',10],['Rijzen in rijsmand',90],['Bakken'+(n>1?' ('+n+' broden na elkaar)':''),bake],['Afkoelen',60]]);
-      var uses={'Starter voeden':['Zuurdesemstarter'],'Mengen':['Water','Tarwebloem','Zuurdesemstarter','Zout'],'Vouwen':['Olie']};
-      return {rows:rows,uses:uses,total:'Totaal deeg <b>± '+(933*n).toLocaleString(LOC)+' g</b></span><span>Hydratatie <b>± 64%</b>',flour:500*n,steps:steps,blocks:blocks,
+      return {rows:rows,total:'Totaal deeg <b>± '+(933*n).toLocaleString(LOC)+' g</b></span><span>Hydratatie <b>± 64%</b>',flour:500*n,steps:steps,blocks:blocks,
         marks:[['Starter voeden',-99999],K()?['Kamado aansteken, pan op de steen',-(bake+60+60)]:['Oven + pan voorverwarmen',-(bake+60+45)]],
         foot:'Naar het Allerhande-recept voor <a href="https://www.ah.nl/allerhande/recept/R-R1201850/biologisch-zuurdesembrood-bakken" target="_blank" rel="noopener">biologisch zuurdesembrood</a> · basis 1 brood'};
     },
@@ -505,10 +496,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
         total='Totaal deeg <b>± '+r1(909*f).toLocaleString(LOC)+' g</b></span><span>Hydratatie <b>74%</b>';
       }
       marks=[K()?['Kamado aansteken + steen opwarmen',-(25+bake+60)]:['Oven + steen + pan voorverwarmen op 260°C',-(25+bake+60)]];
-      var uses=!zd?{'Autolyse':['Broodbloem',{a:w1+' g',t:'water'}],'Mengen & kneden':['Zout','Instant droge gist',{a:w2+' g',t:'water'},{a:w3+' g',t:'water, scheutje voor scheutje'}],'Delen & voorvormen':['Bloem','Rijstbloem']}
-        :{'Levain':['Starter','Bloem','Water'],'Autolyse':['Broodbloem of T65',{a:wa+' g',t:'koud water'}],'Mengen & kneden':['Actieve levain','Zout',{a:wb+' g',t:'water'}],'Delen & voorvormen':['Bloem#2','Rijstbloem']};
-      uses['Insnijden & bakken']=K()?['Plantenspuit']:['Gietijzeren pan',{a:'175 ml',t:'kokend water'}];
-      return {rows:rows,uses:uses,total:total+'</span><span>Rondes <b>'+batches+' × (max '+per+')</b>',flour:zd?r1(450*f):r1(515*f),steps:steps,blocks:blocks,marks:marks,
+      return {rows:rows,total:total+'</span><span>Rondes <b>'+batches+' × (max '+per+')</b>',flour:zd?r1(450*f):r1(515*f),steps:steps,blocks:blocks,marks:marks,
         foot:'Naar Erin\'s Cozy Kitchen: <a href="'+(zd?'https://erinscozykitchen.com/recipe/sourdough-baguettes/':'https://erinscozykitchen.com/recipe/french-baguettes/')+'" target="_blank" rel="noopener">'+(zd?'Sourdough Baguettes':'French Baguettes')+'</a> · basis 3 baguettes'};
     },
     oven:function(st){if(K())return HEAD()+BGE('250°','± 20','Maak de baguettes ±30 cm, zodat ze op de steen passen, en bak er 2 tegelijk. Schuif ze op bakpapier op de steen en sluit de deksel. Kijk na 16 minuten.','Een stoombak is niet nodig, want de gesloten BGE houdt vocht vast. Besproei de baguettes vlak voor het bakken met een plantenspuit, dan gaan de sneden mooier open.')+CARE;
@@ -555,8 +543,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       if(txt)blocks.push(['Tekst stempelen',Math.round(n*1)]);
       blocks.push(['Plakken',Math.round(n*0.5)+5],['Laten drogen',90]);
       var after=blocks.slice(3).reduce(function(a,b){return a+b[1]},0);
-      var uses={'Deeg maken':['Roomboter','Witte basterdsuiker','Eidooier','Tarwebloem'],'Uitrollen & uitsteken':['Bloem om uit te rollen','Geschulpte uitsteker'],'Fondant kleuren & uitrollen':['Fondant','Gelkleurstof','Maïzena'],'Tekst stempelen':['Letterstempels'],'Plakken & drogen':['Eetbare lijm']};
-      return {rows:rows,uses:uses,total:'Koekjesdeeg <b>± '+Math.round(450*f).toLocaleString(LOC)+' g</b></span><span>Fondant <b>± '+fond.toLocaleString(LOC)+' g</b>',flour:flour,steps:steps,blocks:blocks,
+      return {rows:rows,total:'Koekjesdeeg <b>± '+Math.round(450*f).toLocaleString(LOC)+' g</b></span><span>Fondant <b>± '+fond.toLocaleString(LOC)+' g</b>',flour:flour,steps:steps,blocks:blocks,
         marks:[K()?['Kamado aansteken',-(after+45)]:['Oven voorverwarmen op 175°C',-(after+20)]]};
     },
     oven:function(){if(K())return HEAD()+BGE('170°','12–15','Leg de koekjes op bakpapier op een bakplaat, zet die op de steen en sluit de deksel. Kijk na 10 minuten.','Houd de kamado laag, op 160–175°C, met de schuiven bijna dicht. Hij loopt makkelijk op, en koekjes verbranden snel.')+CARE;
@@ -609,8 +596,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       steps.push(['Stretch & bake','','Dust the worktop with <b>semolina</b> and press the ball out from the centre. Leave the rim thick for an airy crust. Top and bake straight away.','Semolina sticks less than ordinary flour, so the pizza slides off the peel easily.']);
       var bake=st.count*(K()?5:10);
       var blocks=snel?[['Make the dough',10],['First rise',60],['Shape the balls',10],['Rest the balls',40],['Bake the pizzas',bake]]:[['Make the dough',10],['Long rise',480],['Shape balls + proof',60],['Bake the pizzas',bake]];
-      var uses={'Mix':['Water','Dried yeast','Pizza flour','Salt','Olive oil'],'Shape the balls':[{a:st.count+'×',t:'ball of ±270 g'}],'Stretch & bake':['Semolina']};
-      return {rows:rows,uses:uses,total:'Total dough <b>± '+Math.round(st.count*270)+' g</b>',flour:flour,steps:steps,blocks:blocks,
+      return {rows:rows,total:'Total dough <b>± '+Math.round(st.count*270)+' g</b>',flour:flour,steps:steps,blocks:blocks,
         marks:[K()?['Light the kamado + heat the stone',-(bake+60)]:['Preheat oven + pizza stone',-(bake+45)]]};
     },
     oven:function(st){if(K())return HEAD()+BGE('350°','± 4','Slide the pizza onto the stone with a semolina-dusted peel and close the dome. Give it a quarter turn halfway.','Bake the pizzas one at a time. After each pizza the stone needs a moment to get back up to temperature.')+CARE;
@@ -645,8 +631,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
         ['Shape','15 min','Knock the air out and divide the dough into <b>'+st.count+' pieces of ±'+st.size+' g</b>. Cup your hand over a piece and roll it around on the worktop to build tension in the dough. Place them on '+(trays>1?trays+' baking trays':'a baking tray')+' lined with baking paper.','Weigh the pieces so they are all the same size and bake evenly.'],
         ['Second rise','± 45 min','Cover again and let them double. Tip: in the oven with only the light on.'],
         ['Glaze & bake',K()?'15–18 min':'12–15 min','Beat <b>'+yolk+' egg yolk'+(yolk>1?'s':'')+'</b> with <b>'+yolk+' tbsp Greek yoghurt</b> and brush the rolls. Sprinkle with sesame or poppy seeds if you like. '+(K()?'Slide them on baking paper onto the pizza stone in the kamado and bake for 15–18 minutes at <b>190°C</b>.':'Bake for 12–15 minutes at <b>180°C</b>.')]];
-      var uses={'Starter dough':['Milk','Whipping cream','Flour','Butter','Sugar','Dried yeast'],'Knead':['Egg','Salt','Flour#2'],'Shape':[{a:st.count+'×',t:'±'+st.size+' g'}],'Glaze & bake':['Egg yolk','Greek yoghurt','Sesame / poppy seeds']};
-      return {rows:rows,uses:uses,total:'Total dough <b>± '+(st.count*st.size).toLocaleString(LOC)+' g</b></span><span>Baking trays <b>'+trays+' × (±'+per+' per tray)</b>',flour:f1+f2,steps:steps,
+      return {rows:rows,total:'Total dough <b>± '+(st.count*st.size).toLocaleString(LOC)+' g</b></span><span>Baking trays <b>'+trays+' × (±'+per+' per tray)</b>',flour:f1+f2,steps:steps,
         blocks:[['Make the starter dough',35],['Knead',15],['First rise',90],['Shape',15],[K()?'Second rise':'Second rise + preheat oven',45],['Bake'+(trays>1?' ('+trays+' rounds)':''),(K()?18:15)*trays+5]],marks:K()?[['Light the kamado + heat the stone',-((18*trays+5)+60)]]:[]};
     },
     oven:function(){if(K())return HEAD()+BGE('190°','15–18','Slide the rolls on baking paper onto the stone and close the dome. Check the bottoms after 10 minutes.','Fewer rolls fit on the round stone than on a baking tray. Plan an extra round and keep the rest cool in the meantime.')+CARE;
@@ -676,8 +661,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
         ['Bake','40–45 min',(K()?'Heat the kamado to <b>230°C</b> with the <b>cast-iron pot and lid</b> on the pizza stone.':'Preheat the oven to <b>240°C</b> with the <b>cast-iron pot and lid</b> inside.')+' Turn the dough out onto baking paper, smooth side up, and make one cut across the middle with a sharp blade. Lift it on the paper into the hot pot. Bake <b>25 minutes with the lid on</b>, then <b>15–20 minutes without</b>, until golden brown.','Let the bread cool completely before slicing. It keeps baking on the inside.']];
       var bake=45*n;
       var blocks=[['Mix + rest',35],['Fold',10]].concat(koel?[['Rise on the counter',120],['Cold rise (fridge)',720]]:[['Rise',180]],[['Shape',10],['Rise in banneton',90],['Bake'+(n>1?' ('+n+' loaves in turn)':''),bake],['Cool',60]]);
-      var uses={'Feed the starter':['Sourdough starter'],'Mix':['Water','Wheat flour','Sourdough starter','Salt'],'Fold':['Oil']};
-      return {rows:rows,uses:uses,total:'Total dough <b>± '+(933*n).toLocaleString(LOC)+' g</b></span><span>Hydration <b>± 64%</b>',flour:500*n,steps:steps,blocks:blocks,
+      return {rows:rows,total:'Total dough <b>± '+(933*n).toLocaleString(LOC)+' g</b></span><span>Hydration <b>± 64%</b>',flour:500*n,steps:steps,blocks:blocks,
         marks:[['Feed the starter',-99999],K()?['Light the kamado, pot on the stone',-(bake+60+60)]:['Preheat oven + pot',-(bake+60+45)]]};
     },
     oven:function(st){if(K())return HEAD()+BGE('230°','40–45','Put the cast-iron pot on the stone and let it heat up for 30 minutes. Bake 25 minutes with the pot lid on and 15–20 minutes without, keeping the BGE dome closed.','It also works without a pot: put the bread on baking paper straight on the stone. The closed BGE holds plenty of moisture by itself.')+CARE;
@@ -736,10 +720,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
         total='Total dough <b>± '+r1(909*f).toLocaleString(LOC)+' g</b></span><span>Hydration <b>74%</b>';
       }
       marks=[K()?['Light the kamado + heat the stone',-(25+bake+60)]:['Preheat oven + stone + pan to 260°C',-(25+bake+60)]];
-      var uses=!zd?{'Autolyse':['Bread flour',{a:w1+' g',t:'water'}],'Mix & knead':['Salt','Instant dried yeast',{a:w2+' g',t:'water'},{a:w3+' g',t:'water, a splash at a time'}],'Divide & pre-shape':['Flour','Rice flour']}
-        :{'Levain':['Starter','Flour','Water'],'Autolyse':['Bread flour or T65',{a:wa+' g',t:'cold water'}],'Mix & knead':['Active levain','Salt',{a:wb+' g',t:'water'}],'Divide & pre-shape':['Flour#2','Rice flour']};
-      uses['Score & bake']=K()?['Spray bottle']:['Cast-iron pan',{a:'175 ml',t:'boiling water'}];
-      return {rows:rows,uses:uses,total:total+'</span><span>Rounds <b>'+batches+' × (max '+per+')</b>',flour:zd?r1(450*f):r1(515*f),steps:steps,blocks:blocks,marks:marks};
+      return {rows:rows,total:total+'</span><span>Rounds <b>'+batches+' × (max '+per+')</b>',flour:zd?r1(450*f):r1(515*f),steps:steps,blocks:blocks,marks:marks};
     },
     oven:function(st){if(K())return HEAD()+BGE('250°','± 20','Make the baguettes ±30 cm so they fit on the stone, and bake 2 at a time. Slide them on baking paper onto the stone and close the dome. Check after 16 minutes.','No steam tray needed, because the closed BGE holds moisture. Mist the baguettes with a spray bottle just before baking so the cuts open up better.')+CARE;
       var b=Math.ceil(st.count/2);return HEAD()+'<h4>On the stone, with steam</h4><div class="oven"><div><strong>250°</strong><span>10 min steam</span></div><div><strong>230°</strong><span>±10 min more</span></div><div><strong>175 ml</strong><span>boiling water</span></div></div>'+
@@ -784,8 +765,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       if(txt)blocks.push(['Stamp the text',Math.round(n*1)]);
       blocks.push(['Stick',Math.round(n*0.5)+5],['Let dry',90]);
       var after=blocks.slice(3).reduce(function(a,b){return a+b[1]},0);
-      var uses={'Make the dough':['Butter','Caster sugar','Egg yolk','Plain flour'],'Roll & cut':['Flour for rolling','Scalloped cutter'],'Colour & roll the fondant':['Fondant','Gel colour','Cornflour'],'Stamp the text':['Letter stamps'],'Stick & dry':['Edible glue']};
-      return {rows:rows,uses:uses,total:'Cookie dough <b>± '+Math.round(450*f).toLocaleString(LOC)+' g</b></span><span>Fondant <b>± '+fond.toLocaleString(LOC)+' g</b>',flour:flour,steps:steps,blocks:blocks,
+      return {rows:rows,total:'Cookie dough <b>± '+Math.round(450*f).toLocaleString(LOC)+' g</b></span><span>Fondant <b>± '+fond.toLocaleString(LOC)+' g</b>',flour:flour,steps:steps,blocks:blocks,
         marks:[K()?['Light the kamado',-(after+45)]:['Preheat the oven to 175°C',-(after+20)]]};
     },
     oven:function(){if(K())return HEAD()+BGE('170°','12–15','Put the cookies on baking paper on a baking tray, set it on the stone and close the dome. Check after 10 minutes.','Keep the kamado low, at 160–175°C, with the vents almost closed. It creeps up easily, and cookies burn fast.')+CARE;
@@ -816,7 +796,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       eat:'Smakelijk eten',slice:'Aansnijden',day0:'Op de dag zelf',day1:'De dag ervoor',dayN:function(n){return n+' dagen ervoor'},
       start:function(when,t,h,m){return 'Begin '+when+'om '+t+' (±'+h+' u'+(m?' '+m+' min':'')+')'},
       alt:{pizza:'Napolitaanse pizza margherita op een terras aan de Amalfikust',bolletjes:'Mandje met witte bolletjes in een bakkerij',zuurdesem:'Zuurdesembrood met een snee op een houten plank',stokbrood:'Franse stokbroden op een houten tafel bij het raam',koekjes:'Geschulpte fondantkoekjes in roze, ivoor, blauw en marmer',pannenkoeken:'Gouden pannenkoeken met bananenschijfjes'},
-      ready:'Klaar om in te pakken',need:'Nodig in deze stap'},
+      ready:'Klaar om in te pakken'},
     en:{loc:'en-GB',nav:'Recipes',tabs:{pizza:['Pizza','dough balls'],bolletjes:['Rolls','white & soft'],zuurdesem:['Sourdough','loaf'],stokbrood:['Baguette','French'],koekjes:['Cookies','fondant'],pannenkoeken:['Pancakes','crêpe & American']},
       where:'Where are you baking?',oven:['Oven','tray or stone'],bge:['Kamado','Big Green Egg'],how:'How many?',less:'One fewer',more:'One more',
       shop:'Shopping list',ing:'Ingredients',back:'Plan backwards',eatAria:'Time it needs to be ready',method:'Method',make:'How to make it',langLabel:'Language',
@@ -824,24 +804,9 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
       eat:'Enjoy your meal',slice:'Slice the bread',day0:'On the day',day1:'The day before',dayN:function(n){return n+' days before'},
       start:function(when,t,h,m){return 'Start '+when+'at '+t+' (±'+h+' h'+(m?' '+m+' min':'')+')'},
       alt:{pizza:'Neapolitan margherita pizza on a terrace on the Amalfi Coast',bolletjes:'Basket of white bread rolls in a bakery',zuurdesem:'Sourdough loaf with a slice on a wooden board',stokbrood:'French baguettes on a wooden table by the window',koekjes:'Scalloped fondant cookies in pink, ivory, blue and marble',pannenkoeken:'Golden pancakes topped with banana slices'},
-      ready:'Ready to pack',need:'Needed in this step'}
+      ready:'Ready to pack'}
   };
   var L=function(){return T[state.lang]};
-  /* Gewichten per stap: zoekt de genoemde ingrediënten op in de ingrediëntenlijst (zelfde hoeveelheden, rekent mee). 'Naam#2' = tweede regel met die naam; {a,t} = vaste tekst. */
-  function useChips(out,title){
-    var list=out.uses&&out.uses[title]; if(!list||!list.length)return '';
-    var rows=(out.rows||[]).filter(function(r){return r[0]!=='grp'});
-    var chips=list.map(function(it){
-      if(typeof it==='object')return [it.a,it.t];
-      var m=it.split('#'), name=m[0], k=+(m[1]||1), hit=null;
-      rows.forEach(function(r){if(r[0]===name&&--k===0)hit=r});
-      if(!hit)return null;
-      var amt=hit[1], low=/^(Griekse|Greek)\b/.test(name)?name:name.charAt(0).toLowerCase()+name.slice(1);
-      return amt.toLowerCase().indexOf(name.toLowerCase())>=0?[amt,'']:[amt,low];
-    }).filter(Boolean);
-    if(!chips.length)return '';
-    return '<div class="uses" aria-label="'+L().need+'">'+chips.map(function(c){return '<span><b>'+c[0]+'</b>'+(c[1]?' '+c[1]:'')+'</span>'}).join('')+'</div>';
-  }
   function applyUI(){
     var t=L(); document.documentElement.lang=state.lang;
     $('nav').setAttribute('aria-label',t.nav);
@@ -877,7 +842,7 @@ h4{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:1.2rem 0 0
     $('ing').innerHTML=out.rows.map(function(r){if(r[0]==='grp')return '<li class="grp">'+r[1]+'</li>';
       return '<li><span>'+r[0]+(r[2]?'<span class="note">'+r[2]+'</span>':'')+'</span><span class="amt">'+r[1]+'</span></li>'}).join('');
     $('total').innerHTML='<span>'+out.total+'</span>';
-    $('steps').innerHTML=out.steps.map(function(s,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div><h3>'+s[0]+(s[1]?'<span>'+s[1]+'</span>':'')+'</h3>'+useChips(out,s[0])+'<p>'+s[2]+'</p>'+(s[3]?'<div class="tip">'+s[3]+'</div>':'')+'</div></div>'}).join('');
+    $('steps').innerHTML=out.steps.map(function(s,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div><h3>'+s[0]+(s[1]?'<span>'+s[1]+'</span>':'')+'</h3><p>'+s[2]+'</p>'+(s[3]?'<div class="tip">'+s[3]+'</div>':'')+'</div></div>'}).join('');
     $('ovenCard').innerHTML=rc.oven(st);
     document.querySelector('.mode').hidden=!!rc.noMode;
     var ex=$('extraCard'); if(rc.extra){ex.hidden=false;ex.innerHTML=rc.extra(st)}else{ex.hidden=true;ex.innerHTML=''}
